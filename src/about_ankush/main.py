@@ -2,9 +2,8 @@ from fastapi import FastAPI, Body, Depends
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
 from sqlalchemy.orm import Session
-from about_ankush.app.database import engine, get_session
-from about_ankush.app.schemas import NoteCreate, NoteResponse
-from about_ankush.app.repository import get_notes, add_note
+from about_ankush.app.shared.database import engine
+from about_ankush.app.routes.note_routes import NoteRoutes
 
 app = FastAPI()
 
@@ -29,16 +28,4 @@ async def root():
 
     return { "database_value" : value }
 
-
-@app.get("/notes", response_model=list[NoteResponse])
-def read_notes(session: Session = Depends(get_session)):
-    return get_notes(session)
-
-
-@app.post("/notes", response_model=NoteResponse)
-def create_note(
-    note: NoteCreate,
-    session: Session = Depends(get_session)
-):
-    return add_note(session, note.content)
-
+app.include_router(NoteRoutes().get_router())

@@ -16,3 +16,5 @@ wheels/
 *.tfvars
 .terraform/
 *.tfstate*
+
+.DS_Store

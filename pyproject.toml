@@ -10,14 +10,9 @@ dependencies = [
     "psycopg[binary] (>=3.3.6,<4.0.0)",
     "python-dotenv (>=1.2.4,<2.0.0)",
     "alembic (>=1.20.1,<2.0.0)",
+    "pyjwt>=2.15.1",
 ]
 
 [project.scripts]
 about-ankush = "about_ankush:main"
 
-[tool.poetry]
-packages = [{ include = "about_ankush", from = "src" }]
-
-[build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
