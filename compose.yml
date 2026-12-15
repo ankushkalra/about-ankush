@@ -24,6 +24,11 @@ services:
       - .env
     ports:
       - "8000:8000"
+    environment:
+      WATCHFILES_FORCE_POLLING: "true"
+    volumes:
+      - ./src:/app/src
+    command: uvicorn about_ankush.main:app --host 0.0.0.0 --port 8000 --reload --reload-dir /app/src
     depends_on:
       db:
         condition: service_healthy

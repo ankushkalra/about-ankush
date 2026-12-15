@@ -1,4 +1,5 @@
 from os import wait
+from typing import Annotated
 from about_ankush.app.routes.base_routes import BaseRoutes
 from fastapi import APIRouter, Depends, Path, Query, status
 from about_ankush.app.models.request.note_create import NoteCreateRequest
@@ -19,7 +20,7 @@ class NoteRoutes(BaseRoutes):
 
 
         @router.get("/notes", response_model=list[NoteResponse])
-        def read_notes(page: int, page_size: int, service: NoteService = Depends(get_note_service)):
+        def read_notes(page: Annotated[int, Query(ge=1, description="Page number to retrieve")], page_size: int, service: NoteService = Depends(get_note_service)):
             return service.get_notes(page, page_size)
 
 
