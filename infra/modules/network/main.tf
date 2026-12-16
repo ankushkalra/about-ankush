@@ -10,6 +10,8 @@ resource "azurerm_subnet" "app" {
   resource_group_name = var.resource_group_name
   virtual_network_name = azurerm_virtual_network.this.name
   address_prefixes = [var.app_snet_address_range]
+  
+  depends_on = [azurerm_subnet.data]
 }
 
 resource "azurerm_subnet" "data" {

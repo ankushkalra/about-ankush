@@ -7,7 +7,7 @@ resource "azurerm_network_interface" "this" {
     name = "internal"
     subnet_id = var.app_subnet_id
     private_ip_address_allocation = "Dynamic"
-    public_ip_address_id = azurerm_public_ip.this.id
+    # public_ip_address_id = azurerm_public_ip.this.id
   }
 }
 
@@ -41,13 +41,13 @@ resource "azurerm_linux_virtual_machine" "this" {
   }
 }
 
-resource "azurerm_public_ip" "this" {
-  name = "pip-${var.name_suffix}"
-  location = var.location
-  resource_group_name = var.resource_group_name
-  allocation_method = "Static"
-  sku = "Standard"
-}
+# resource "azurerm_public_ip" "this" {
+#   name = "pip-${var.name_suffix}"
+#   location = var.location
+#   resource_group_name = var.resource_group_name
+#   allocation_method = "Static"
+#   sku = "Standard"
+# }
 
 resource "azurerm_network_security_group" "this" {
   name = "nsg-${var.name_suffix}"
