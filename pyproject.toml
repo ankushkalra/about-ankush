@@ -12,7 +12,3 @@ dependencies = [
     "alembic (>=1.20.1,<2.0.0)",
     "pyjwt>=2.15.1",
 ]
-
-[project.scripts]
-about-ankush = "about_ankush:main"
-
