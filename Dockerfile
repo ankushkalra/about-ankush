@@ -1,4 +1,4 @@
-FROM about_ankush-base
+FROM ghcr.io/ankushkalra/about-ankush-base:1.0.0
 
 ENV UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
