@@ -27,6 +27,22 @@ services:
       db:
         condition: service_healthy
 
+  migrate:
+    image: docker.io/library/postgres:17
+    working_dir: /app
+    entrypoint: ["bash", "migrate-container.sh"]
+    environment:
+      PGHOST: db
+      PGUSER: ${POSTGRES_USER}
+      PGPASSWORD: ${POSTGRES_PASSWORD}
+      PGDATABASE: ${POSTGRES_DB}
+    volumes:
+      - ./migrate-container.sh:/app/migrate-container.sh:ro
+      - ./migrations:/app/migrations:ro
+    depends_on:
+      db:
+        condition: service_healthy
+
 volumes:
   pgdata:
     external: true
