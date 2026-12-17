@@ -12,7 +12,6 @@ class Note(Base):
     id: Mapped[int] = mapped_column(
         Integer, primary_key=True,autoincrement=True
     )
-    title: Mapped[str | None] = mapped_column(Text)
     content: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True),

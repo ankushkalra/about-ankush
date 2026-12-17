@@ -10,6 +10,8 @@ app = FastAPI()
 origins = [
     "http://localhost:1234",
     "http://127.0.0.1:1234",
+    "https://ankushkalra.com"
+    "https://www.ankushkalra.com"
 ]
 
 app.add_middleware(
