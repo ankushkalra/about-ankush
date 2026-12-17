@@ -40,6 +40,6 @@ jobs:
           file: ./Dockerfile
           push: true
           tags: |
-            ghcr.io/ankushkalra/abount-ankush-api:latest
-            ghcr.io/ankushkalra/abount-ankush-api:sha-${{ github.sha }}
+            ghcr.io/ankushkalra/about-ankush-api:latest
+            ghcr.io/ankushkalra/about-ankush-api:sha-${{ github.sha }}
 
