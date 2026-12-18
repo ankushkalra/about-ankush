@@ -4,6 +4,7 @@ from sqlalchemy import text
 from sqlalchemy.orm import Session
 from about_ankush.app.shared.database import engine
 from about_ankush.app.routes.note_routes import NoteRoutes
+from about_ankush.app.routes.resume_routes import ResumeRoutes
 
 app = FastAPI()
 
@@ -31,3 +32,4 @@ async def root():
     return { "database_value" : value }
 
 app.include_router(NoteRoutes().get_router())
+app.include_router(ResumeRoutes().get_router())
